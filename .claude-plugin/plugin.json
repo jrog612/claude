@@ -1,0 +1,8 @@
+{
+  "name": "jrog-claude",
+  "description": "새 프로젝트에 문서·결정 기록(ADR)·코드·에셋·아카이브 뼈대와 작업 지침을 세팅하는 스킬",
+  "version": "0.1.0",
+  "author": { "name": "jrog612" },
+  "repository": "https://github.com/jrog612/claude",
+  "keywords": ["scaffold", "adr", "template", "project-setup"]
+}
