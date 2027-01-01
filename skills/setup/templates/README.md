@@ -3,9 +3,13 @@
 {{한_줄_소개}}
 
 - 작업 지침: [AGENTS.md](AGENTS.md)
-- 결정 문서: [docs/decisions/](docs/decisions/)
-- 현행 기준 문서: [docs/design/](docs/design/)
-- 용어집: [docs/GLOSSARY.md](docs/GLOSSARY.md)
+- 원칙: [principles/](principles/index.md)
+- ADR: [docs/ADRs/](docs/ADRs/index.md)
+- 기획: [docs/plans/](docs/plans/)
+- 명세: [docs/spec/](docs/spec/)
+- 소스코드: [src/](src/)
+- 버전별 변경사항: [changelog/](changelog/)
+- 용어집: [GLOSSARY.md](GLOSSARY.md)
 
 ## 버전
 
