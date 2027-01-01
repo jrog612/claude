@@ -6,10 +6,10 @@ Claude Code로 소프트웨어를 만드는 프로젝트를 위한 플러그인.
 
 ```bash
 claude plugin marketplace add jrog612/claude
-claude plugin install jrogy@jrog
+claude plugin install jrogy@jrog-claude
 ```
 
-Claude Code 안에서는 `/plugin marketplace add jrog612/claude` 후 `/plugin install jrogy@jrog`.
+Claude Code 안에서는 `/plugin marketplace add jrog612/claude` 후 `/plugin install jrogy@jrog-claude`.
 
 ## 사용
 
@@ -44,8 +44,8 @@ Claude Code 안에서는 `/plugin marketplace add jrog612/claude` 후 `/plugin i
 ## 갱신
 
 ```bash
-claude plugin marketplace update jrog
-claude plugin update jrogy@jrog
+claude plugin marketplace update jrog-claude
+claude plugin update jrogy@jrog-claude
 ```
 
 새 버전을 배포할 때는 `.claude-plugin/plugin.json`의 `version`을 올린다.
