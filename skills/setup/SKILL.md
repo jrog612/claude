@@ -101,7 +101,7 @@ disable-model-invocation: true
 - 문서 언어가 템플릿과 다르면 옮겨 쓴다.
 - 머리 항목의 이름(`의존`, `상태`, `구현`)과 상태 값(`구상`, `확정`, `반영`, `제안됨`, `활성`, `대체됨`, `폐기`)은 추적 스크립트가 읽으므로 옮기지 않는다.
 - 원칙은 [원칙 규칙](skeleton/works/rules/principles.md)의 형식으로 쓰고 `principles/index.md`에 올린다.
-- 다른 ADR은 [ADR 템플릿](../to-adr/templates/adr.md)으로 만들고 `docs/ADRs/index.md`에 올린다. 사람이 정한 내용과 사람이 말한 까닭만 담는다. 기술 스택을 아직 정하지 않았으면 `ADR-tech-stack-1.md`를 만들지 않고 색인에서도 뺀다.
+- 다른 ADR은 [ADR 템플릿](skeleton/works/templates/adr.md)으로 만들고 `docs/ADRs/index.md`에 올린다. 사람이 정한 내용과 사람이 말한 까닭만 담는다. 기술 스택을 아직 정하지 않았으면 `ADR-tech-stack-1.md`를 만들지 않고 색인에서도 뺀다.
 - `AGENTS.md`에 세부 규칙을 더하지 않는다. 고유 지침은 `works/rules/`의 맞는 파일에 두고, 새 파일을 만들면 `AGENTS.md`의 읽을 것 표에 올린다.
 - `works/issues/`, `works/tasks/`, `docs/ADRs/`에는 각각 `closed/`를 만든다.
 - 빈 폴더에는 `.gitkeep`을 둔다. `src/`에는 코드를 만들지 않는다.

@@ -27,7 +27,7 @@ argument-hint: "[정할 것, 바꿀 ADR 또는 승인할 제안]"
 
 1. 정한 것, 까닭, 견주어 본 것을 확인한다. 사람이 고르지 않은 것은 정해진 것처럼 적지 않고, 권하는 안과 까닭을 적는다.
 2. 이름을 얻는다: `sh "${CLAUDE_SKILL_DIR}/../../scripts/adrs.sh" next ADR-<slug>`
-3. `docs/ADRs/`에 [템플릿](templates/adr.md)으로 쓴다. 상태는 `제안됨`이다. `index.md`는 고치지 않는다.
+3. `docs/ADRs/`에 `works/templates/adr.md`로 쓴다. 상태는 `제안됨`이다. `index.md`는 고치지 않는다.
 
 ## 3. 영향 검토와 승인
 

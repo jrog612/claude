@@ -13,7 +13,7 @@ argument-hint: "[다룰 일]"
 3. 맥락과 목적을 확인한다. 분명하지 않으면 묻는다.
 4. 통합 브랜치로 옮긴다. 옮길 수 없는 상태면 통합 브랜치의 워크트리를 쓴다. 원격이 있으면 최신으로 맞춘다.
 5. 번호를 얻는다: `sh "${CLAUDE_SKILL_DIR}/../../scripts/works.sh" next issue`
-6. `works/issues/I-NNNN-제목/`을 [templates/](templates/)로 만든다. `changes/`와 `notes/`에는 `.gitkeep`을 둔다. 지금까지의 대화에서 나온 맥락을 `context/`에 나누어 적고 `INDEX.md`에 올린다.
+6. `works/templates/issue/`를 `works/issues/I-NNNN-제목/`으로 복사해 채운다. 지금까지의 대화에서 나온 맥락을 `context/`에 나누어 적고 `INDEX.md`에 올린다.
 7. 이 폴더만 통합 브랜치에 커밋한다. 푸시는 승인을 받는다.
 8. 이어서 작업하면 `issue/I-NNNN` 브랜치를 따고, 거기서 상태를 `작업 중`으로 바꾼다. 이후의 기록은 모두 이 브랜치에 남긴다.
 

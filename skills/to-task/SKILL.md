@@ -43,7 +43,7 @@ argument-hint: "[이슈 번호 또는 할 일]"
 2. 첫 번호를 얻고 이어서 붙인다. 의존하는 쪽이 뒤 번호를 받게 한다.
    - 이슈 태스크: `sh "${CLAUDE_SKILL_DIR}/../../scripts/works.sh" next I-NNNN`
    - 단순 태스크: `sh "${CLAUDE_SKILL_DIR}/../../scripts/works.sh" next simple`
-3. `works/tasks/<번호>-제목/`을 [templates/](templates/)로 만든다.
+3. `works/templates/task/`를 `works/tasks/<번호>-제목/`으로 복사해 채운다.
 4. 이슈 태스크면 이슈의 `progress.md`에 체크리스트로 적는다.
 5. `sh "${CLAUDE_SKILL_DIR}/../../scripts/works.sh"`로 점검하고, 만든 태스크만 하나의 커밋으로 남긴다. 푸시는 승인을 받는다.
 

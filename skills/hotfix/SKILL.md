@@ -32,7 +32,7 @@ disable-model-invocation: true
 
 ## 3. 기록과 커밋
 
-번호를 얻고(`sh "${CLAUDE_SKILL_DIR}/../../scripts/works.sh" next hotfix <slug>`), `works/tasks/closed/TH-<slug>-NNNN/task.md`를 [템플릿](templates/task.md)으로 짧게 쓴다.
+번호를 얻고(`sh "${CLAUDE_SKILL_DIR}/../../scripts/works.sh" next hotfix <slug>`), `works/tasks/closed/TH-<slug>-NNNN/task.md`를 `works/templates/hotfix.md`로 짧게 쓴다.
 
 이어서 patch 버전을 올린다.
 

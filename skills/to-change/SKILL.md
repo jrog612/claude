@@ -25,7 +25,7 @@ disable-model-invocation: true
 
 1. 관련된 `docs/`, `src/`, `GLOSSARY.md`를 읽어 지금의 모습을 확인한다. 기억이나 이슈의 기록만 믿지 않는다.
 2. `principles/index.md`와 `docs/ADRs/index.md`에서 관련된 원칙과 ADR을 찾아 읽는다. 원칙을 거스르면 멈추고 알린다. 활성 ADR을 바꾸거나 새로 정해야 하면 `to-adr`로 먼저 사람의 승인을 받는다.
-3. 바뀌는 것을 `changes/NN-제목.md`로 적는다([change.md](templates/change.md)). 함께 바뀌는 것끼리 묶되 한 파일이 커지지 않게 나눈다. 논의 과정이 아니라 결과적으로 바뀌는 것만 적고, 고치거나 새로 쓸 제품 문서도 넣는다.
+3. 바뀌는 것을 `changes/NN-제목.md`로 적는다. 양식은 `works/templates/change.md`다. 함께 바뀌는 것끼리 묶되 한 파일이 커지지 않게 나눈다. 논의 과정이 아니라 결과적으로 바뀌는 것만 적고, 고치거나 새로 쓸 제품 문서도 넣는다.
 
 ## 3. 질문
 
