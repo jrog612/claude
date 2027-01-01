@@ -58,11 +58,12 @@ claude plugin update jrogy@jrog
 └── plugin.json          # 플러그인 매니페스트
 scripts/
 ├── adrs.sh              # ADR의 의존성 추적과 점검
+├── setup.sh             # 뼈대 복사
 └── works.sh             # 이슈·태스크의 현황과 점검
 skills/
 ├── setup/               # 프로젝트 뼈대 세팅
 │   ├── SKILL.md
-│   └── templates/       # 생성되는 파일의 템플릿
+│   └── skeleton/        # 프로젝트에 그대로 복사되는 뼈대. 양식은 works/templates/에 있다
 ├── help/                # 안내
 ├── to-adr/              # ADR 제안, 변경, 승인
 ├── cancel-adr/          # ADR 폐기
