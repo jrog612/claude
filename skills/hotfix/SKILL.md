@@ -11,7 +11,7 @@ disable-model-invocation: true
 
 증상: $ARGUMENTS
 
-읽을 규칙은 `works/rules/`의 `git.md`, `hotfixes.md`, `code.md`, `versions.md`뿐이다.
+읽을 규칙은 `work/rules/`의 `git.md`, `hotfixes.md`, `code.md`, `versions.md`뿐이다.
 
 ## 1. 준비
 
@@ -32,7 +32,7 @@ disable-model-invocation: true
 
 ## 3. 기록과 커밋
 
-번호를 얻고(`sh "${CLAUDE_SKILL_DIR}/../../scripts/works.sh" next hotfix <slug>`), `works/tasks/closed/TH-<slug>-NNNN/task.md`를 `works/templates/hotfix.md`로 짧게 쓴다.
+번호를 얻고(`sh "${CLAUDE_SKILL_DIR}/../../scripts/work.sh" next hotfix <slug>`), `work/tickets/closed/TH-<slug>-NNNN/ticket.md`를 `work/templates/hotfix.md`로 짧게 쓴다.
 
 이어서 patch 버전을 올린다.
 

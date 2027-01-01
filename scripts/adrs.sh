@@ -53,8 +53,8 @@ rows() {
   fi
   if git rev-parse --git-dir >/dev/null 2>&1; then where=--untracked; else where=--no-index; fi
   git -c core.quotepath=off grep $where -nIE '(^|[^A-Za-z0-9_-])ADR-[a-z0-9]' -- . \
-    ':(exclude)docs/ADRs' ':(exclude)devlog' ':(exclude)changelog' \
-    ':(exclude,glob)works/*/closed/**' ':(exclude,glob)works/issues/*/context/**' 2>/dev/null |
+    ':(exclude)docs/ADRs' ':(exclude)devlog' ':(exclude)changelog' ':(exclude)references/outputs' \
+    ':(exclude,glob)work/*/closed/**' ':(exclude,glob)work/issues/*/context/**' 2>/dev/null |
     tr '\t' ' ' | sed 's/^/M	/'
 }
 

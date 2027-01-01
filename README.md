@@ -28,18 +28,16 @@ Claude Code 안에서는 `/plugin marketplace add jrog612/claude` 후 `/plugin i
 /jrogy:cancel-adr ADR-<slug> <까닭>     # 폐기
 ```
 
-작업은 이슈와 태스크로 진행한다. 작고 분명한 수정은 이슈 없이 태스크로 만들고, 배포된 제품의 긴급한 오류는 핫픽스로 고친다.
+작업은 이슈와 티켓으로 진행한다. 작고 분명한 수정은 이슈 없이 티켓으로 만들고, 배포된 제품의 긴급한 오류는 핫픽스로 고친다.
 
 ```
 /jrogy:to-issue <다룰 일>               # 이슈 만들기
-/jrogy:to-change <이슈 번호>            # 무엇이 바뀌는지 확정
-/jrogy:to-task <이슈 번호 또는 할 일>    # 태스크로 나누기
-/jrogy:do-task [태스크 번호]            # 하나 작업
-/jrogy:do-task-all [이슈 번호]          # 대기 중인 것 모두 작업
+/jrogy:to-ticket <이슈 번호 또는 할 일>  # 모호한 것을 묻고 티켓으로 나누기
+/jrogy:implement <티켓 번호 | 이슈 번호 | all> [모델]   # 하위 에이전트로 구현
 /jrogy:hotfix <증상>                    # 배포 브랜치에서 긴급 수정
 ```
 
-`to-issue`, `to-task`, `to-adr`는 에이전트도 실행할 수 있고, 나머지는 사람만 실행할 수 있다. `hotfix`는 중간 승인 없이 patch 버전을 올려 배포 브랜치에 합치고 푸시한다. 번호 매기기와 점검은 POSIX 셸 스크립트로 하며, git 말고는 따로 설치할 것이 없다.
+`to-issue`, `to-ticket`, `to-adr`는 에이전트도 실행할 수 있고, 나머지는 사람만 실행할 수 있다. `hotfix`는 중간 승인 없이 patch 버전을 올려 배포 브랜치에 합치고 푸시한다. 번호 매기기와 점검은 POSIX 셸 스크립트로 하며, git 말고는 따로 설치할 것이 없다.
 
 ## 갱신
 
@@ -47,6 +45,19 @@ Claude Code 안에서는 `/plugin marketplace add jrog612/claude` 후 `/plugin i
 claude plugin marketplace update jrog-claude
 claude plugin update jrogy@jrog-claude
 ```
+
+0.3.1 이전에 세팅한 프로젝트는 `works/`를 `work/`로, 태스크를 티켓으로 옮긴다. 열린 이슈 브랜치에서도 한다.
+
+```bash
+git mv works work
+git mv work/tasks work/tickets
+git mv work/rules/tasks.md work/rules/tickets.md
+git mv work/templates/task work/templates/ticket
+find work/tickets work/templates/ticket -name task.md -exec sh -c 'git mv "$1" "${1%task.md}ticket.md"' _ {} \;
+mkdir -p references/outputs && touch references/outputs/.gitkeep
+```
+
+이어서 `AGENTS.md`와 `work/`의 규칙과 양식을 새 [뼈대](skills/setup/skeleton/)에 맞추고, 다른 문서에 적힌 `works/` 경로를 고친다. `changes/`는 더 만들지 않으며, 이미 있는 것은 기록으로 둔다.
 
 새 버전을 배포할 때는 `.claude-plugin/plugin.json`의 `version`을 올린다.
 
@@ -59,18 +70,18 @@ claude plugin update jrogy@jrog-claude
 scripts/
 ├── adrs.sh              # ADR의 의존성 추적과 점검
 ├── setup.sh             # 뼈대 복사
-└── works.sh             # 이슈·태스크의 현황과 점검
+└── work.sh              # 이슈·티켓의 현황과 점검
 skills/
 ├── setup/               # 프로젝트 뼈대 세팅
 │   ├── SKILL.md
-│   └── skeleton/        # 프로젝트에 그대로 복사되는 뼈대. 양식은 works/templates/에 있다
+│   └── skeleton/        # 프로젝트에 그대로 복사되는 뼈대. 양식은 work/templates/에 있다
 ├── help/                # 안내
 ├── to-adr/              # ADR 제안, 변경, 승인
 ├── cancel-adr/          # ADR 폐기
 ├── to-issue/            # 이슈 만들기
-├── to-change/           # 변경 확정
-├── to-task/             # 태스크 만들기
-├── do-task/             # 태스크 하나 작업
-├── do-task-all/         # 대기 중인 태스크 모두 작업
+├── to-ticket/           # 티켓 만들기
+├── implement/           # 티켓 구현
+│   ├── SKILL.md         # 지휘
+│   └── worker.md        # 하위 에이전트가 따르는 지침
 └── hotfix/              # 배포된 제품의 긴급 수정
 ```

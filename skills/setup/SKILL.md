@@ -23,7 +23,7 @@ disable-model-invocation: true
 
 1. 프로젝트의 루트에서 실행한다. 개발일지를 쓰지 않으면 `devlog`를 뺀다: `sh "${CLAUDE_SKILL_DIR}/../../scripts/setup.sh" <배포 브랜치> <통합 브랜치> devlog`
 2. 새로 만든 `README.md`의 제목을 폴더 이름으로 바꾼다. 무엇을 위한 프로젝트인지를 새로 만든 `README.md`와 `AGENTS.md`의 제목 바로 아래에 한두 문장으로 적는다.
-3. 원칙에 답했으면 `works/rules/principles.md`의 형식대로 `principles/`에 쓰고 `index.md`에 올린다. 사람이 말한 것만 적고, 거기서 새 원칙을 끌어내지 않는다.
+3. 원칙에 답했으면 `work/rules/principles.md`의 형식대로 `principles/`에 쓰고 `index.md`에 올린다. 사람이 말한 것만 적고, 거기서 새 원칙을 끌어내지 않는다.
 
 git 저장소를 만들거나, 커밋하거나, 브랜치를 따지 않는다.
 
@@ -31,7 +31,7 @@ git 저장소를 만들거나, 커밋하거나, 브랜치를 따지 않는다.
 
 다음을 짧게 알리고 끝낸다. 더 묻지 않는다.
 
-- 만든 것과 적은 원칙. 이미 있어서 그대로 둔 `README.md`, `AGENTS.md`, `CLAUDE.md`, `works/rules/git.md`가 있으면 답에 맞추어 고쳐야 할 것
-- git 지침이 따로 있으면 `works/rules/git.md`, 배포 지침이 따로 있으면 `works/rules/versions.md`에 직접 설정하면 된다는 것
+- 만든 것과 적은 원칙. 이미 있어서 그대로 둔 `README.md`, `AGENTS.md`, `CLAUDE.md`, `work/rules/git.md`가 있으면 답에 맞추어 고쳐야 할 것
+- git 지침이 따로 있으면 `work/rules/git.md`, 배포 지침이 따로 있으면 `work/rules/versions.md`에 직접 설정하면 된다는 것
 - 다른 스킬을 쓰기 전에 필요한 git 준비: 저장소 만들기, 첫 커밋, 통합 브랜치
 - 사용법은 `/jrogy:help`

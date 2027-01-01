@@ -14,7 +14,7 @@ from=$(cd "$(dirname "$0")/../skills/setup/skeleton" && pwd) || exit 1
 
 content() {
   case $1 in
-    works/rules/git.md) sed -e "s|^- \`main\`:|- \`$2\`:|" -e "s|^- \`dev\`:|- \`$3\`:|" "$from/$1" ;;
+    work/rules/git.md) sed -e "s|^- \`main\`:|- \`$2\`:|" -e "s|^- \`dev\`:|- \`$3\`:|" "$from/$1" ;;
     AGENTS.md) if [ "$4" ]; then cat "$from/$1"; else sed '/^| `devlog\//d' "$from/$1"; fi ;;
     *) cat "$from/$1" ;;
   esac
