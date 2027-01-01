@@ -46,7 +46,7 @@ disable-model-invocation: true
 - **코드는 단순하게 쓴다**: 요청받은 것만 가장 단순하게 구현한다. 코드가 스스로 의도를 나타내며, 주석은 독스트링만 허용한다.
 - **파일은 작게 둔다**: 한 파일에 한 주제만 담는다. `AGENTS.md`에는 길잡이와 꼭 지킬 것만 둔다.
 
-세부 문구는 [templates/](templates/)에 있다.
+세부 문구는 [skeleton/](skeleton/)에 있다.
 
 ## 가변 항목
 
@@ -91,16 +91,16 @@ disable-model-invocation: true
 
 원칙은 사람이 정한 것만 적는다. 핵심에서 나올 만한 원칙을 제안할 수 있지만 몇 개를 넘기지 않으며, 사람이 고른 것만 만든다. 아직 정하지 않았으면 색인만 만든다.
 
-첫 ADR은 기술 스택(`ADR-tech-stack`)이다. 다른 답이 [ADR 규칙](templates/works/rules/adr.md)의 `무엇이 ADR인가`를 만족하면 ADR로 남길지 묻는다.
+첫 ADR은 기술 스택(`ADR-tech-stack`)이다. 다른 답이 [ADR 규칙](skeleton/works/rules/adr.md)의 `무엇이 ADR인가`를 만족하면 ADR로 남길지 묻는다.
 
 ### 4. 생성
 
-[templates/](templates/)의 파일을 답으로 채워 대상 폴더에 쓴다.
+[skeleton/](skeleton/)의 파일을 답으로 채워 대상 폴더에 쓴다.
 
 - `{{이름}}`은 답으로 바꾼다. `{{#조건}}…{{/조건}}` 구간은 조건이 참일 때만, `{{^조건}}…{{/조건}}` 구간은 거짓일 때만 남긴다.
 - 문서 언어가 템플릿과 다르면 옮겨 쓴다.
 - 머리 항목의 이름(`의존`, `상태`, `구현`)과 상태 값(`구상`, `확정`, `반영`, `제안됨`, `활성`, `대체됨`, `폐기`)은 추적 스크립트가 읽으므로 옮기지 않는다.
-- 원칙은 [원칙 규칙](templates/works/rules/principles.md)의 형식으로 쓰고 `principles/index.md`에 올린다.
+- 원칙은 [원칙 규칙](skeleton/works/rules/principles.md)의 형식으로 쓰고 `principles/index.md`에 올린다.
 - 다른 ADR은 [ADR 템플릿](../to-adr/templates/adr.md)으로 만들고 `docs/ADRs/index.md`에 올린다. 사람이 정한 내용과 사람이 말한 까닭만 담는다. 기술 스택을 아직 정하지 않았으면 `ADR-tech-stack-1.md`를 만들지 않고 색인에서도 뺀다.
 - `AGENTS.md`에 세부 규칙을 더하지 않는다. 고유 지침은 `works/rules/`의 맞는 파일에 두고, 새 파일을 만들면 `AGENTS.md`의 읽을 것 표에 올린다.
 - `works/issues/`, `works/tasks/`, `docs/ADRs/`에는 각각 `closed/`를 만든다.
