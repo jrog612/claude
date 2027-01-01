@@ -1,5 +1,5 @@
 ---
-name: template
+name: setup
 description: 새 프로젝트에 문서·결정 기록(ADR)·코드·에셋·아카이브 뼈대와 작업 지침을 세팅한다.
 disable-model-invocation: true
 ---

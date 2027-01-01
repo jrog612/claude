@@ -16,7 +16,7 @@ Claude Code 안에서는 `/plugin marketplace add jrog612/claude` 후 `/plugin i
 세팅할 프로젝트 폴더에서 Claude Code를 열고 실행한다.
 
 ```
-/jrogy:template
+/jrogy:setup
 ```
 
 ## 갱신
@@ -34,7 +34,7 @@ claude plugin update jrogy@jrog
 .claude-plugin/
 ├── marketplace.json     # 마켓플레이스 정의
 └── plugin.json          # 플러그인 매니페스트
-skills/template/
+skills/setup/
 ├── SKILL.md             # 스킬 본문
 └── templates/           # 생성되는 파일의 템플릿
 ```
