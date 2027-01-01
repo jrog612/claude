@@ -1,6 +1,6 @@
 # jrogy
 
-Claude Code 기반 작업을 위한 프로젝트 초기 세팅 스킬. 새 프로젝트 폴더에 문서·결정 기록(ADR)·코드·에셋·아카이브 뼈대와 작업 지침(`AGENTS.md`)을 세운다.
+Claude Code로 소프트웨어를 만드는 프로젝트를 위한 플러그인. 원칙·ADR·제품 문서(기획, 명세)·작업 규칙·코드를 나눈 뼈대를 세우고, ADR을 만들고 바꾸는 절차와 이슈에서 제품 반영까지의 작업 흐름을 맡는다.
 
 ## 설치
 
@@ -13,11 +13,33 @@ Claude Code 안에서는 `/plugin marketplace add jrog612/claude` 후 `/plugin i
 
 ## 사용
 
-세팅할 프로젝트 폴더에서 Claude Code를 열고 실행한다.
+어떻게 할지 모르겠으면 `/jrogy:help <하고 싶은 일>`로 묻는다. 세팅할 프로젝트 폴더에서 Claude Code를 열고 실행한다.
 
 ```
 /jrogy:setup
 ```
+
+항상 지킬 제품의 핵심은 `principles/`에 원칙으로 둔다. 원칙은 사람이 정하며, 따로 스킬 없이 말로 고친다.
+
+여러 곳이 함께 따르는 중요한 결정은 `docs/ADRs/`에 ADR로 둔다. 에이전트는 제안만 할 수 있고, 사람이 승인해야 효력이 생긴다. 바꾸거나 폐기할 때는 의존하는 문서와 코드까지 해결한다.
+
+```
+/jrogy:to-adr <정하거나 바꿀 것>        # 제안, 변경, 승인
+/jrogy:cancel-adr ADR-<slug> <까닭>     # 폐기
+```
+
+작업은 이슈와 태스크로 진행한다. 작고 분명한 수정은 이슈 없이 태스크로 만들고, 배포된 제품의 긴급한 오류는 핫픽스로 고친다.
+
+```
+/jrogy:to-issue <다룰 일>               # 이슈 만들기
+/jrogy:to-change <이슈 번호>            # 무엇이 바뀌는지 확정
+/jrogy:to-task <이슈 번호 또는 할 일>    # 태스크로 나누기
+/jrogy:do-task [태스크 번호]            # 하나 작업
+/jrogy:do-task-all [이슈 번호]          # 대기 중인 것 모두 작업
+/jrogy:hotfix <증상>                    # 배포 브랜치에서 긴급 수정
+```
+
+`to-issue`, `to-task`, `to-adr`는 에이전트도 실행할 수 있고, 나머지는 사람만 실행할 수 있다. `hotfix`는 중간 승인 없이 patch 버전을 올려 배포 브랜치에 합치고 푸시한다. 번호 매기기와 점검은 POSIX 셸 스크립트로 하며, git 말고는 따로 설치할 것이 없다.
 
 ## 갱신
 
@@ -34,7 +56,20 @@ claude plugin update jrogy@jrog
 .claude-plugin/
 ├── marketplace.json     # 마켓플레이스 정의
 └── plugin.json          # 플러그인 매니페스트
-skills/setup/
-├── SKILL.md             # 스킬 본문
-└── templates/           # 생성되는 파일의 템플릿
+scripts/
+├── adrs.sh              # ADR의 의존성 추적과 점검
+└── works.sh             # 이슈·태스크의 현황과 점검
+skills/
+├── setup/               # 프로젝트 뼈대 세팅
+│   ├── SKILL.md
+│   └── templates/       # 생성되는 파일의 템플릿
+├── help/                # 안내
+├── to-adr/              # ADR 제안, 변경, 승인
+├── cancel-adr/          # ADR 폐기
+├── to-issue/            # 이슈 만들기
+├── to-change/           # 변경 확정
+├── to-task/             # 태스크 만들기
+├── do-task/             # 태스크 하나 작업
+├── do-task-all/         # 대기 중인 태스크 모두 작업
+└── hotfix/              # 배포된 제품의 긴급 수정
 ```
