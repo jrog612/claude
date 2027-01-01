@@ -1,7 +1,7 @@
 {
   "name": "jrogy",
   "description": "소프트웨어 프로젝트에 원칙·ADR·제품 문서·작업 규칙·코드를 나눈 뼈대를 세팅하고, ADR의 변경과 이슈·태스크·핫픽스 작업 흐름을 관리하는 스킬",
-  "version": "0.3.0",
+  "version": "0.3.1",
   "author": { "name": "jrog612" },
   "repository": "https://github.com/jrog612/claude",
   "keywords": ["scaffold", "adr", "template", "project-setup"]
