@@ -12,14 +12,20 @@
 | 이슈 티켓 | `TI-<이슈 번호>-001` | 그 이슈의 브랜치 | `to-ticket`, `implement` |
 | 단순 티켓 | `TD-0001` | 통합 브랜치 | `to-ticket`, `implement` |
 | 핫픽스 | `TH-<slug>-0001` | 배포 브랜치에서 딴 핫픽스 브랜치 | `hotfix` |
+| 잡 | `<slug>` | 통합 브랜치에서 만들고, 구동할 때마다 딴 잡 브랜치에서 작업한다 | `add-job`, `reserve-job` |
 
-규칙은 [issues.md](issues.md), [tickets.md](tickets.md), [hotfixes.md](hotfixes.md)에 있다.
+규칙은 [issues.md](issues.md), [tickets.md](tickets.md), [hotfixes.md](hotfixes.md), [jobs.md](jobs.md)에 있다.
 
 ## 어느 길로 가나
 
 - 무엇을 어떻게 바꿀지 분명하고 작으면 단순 티켓으로 만든다. 불필요하게 이슈를 만들지 않는다.
 - 논의나 조사가 필요하거나, 기획이 크게 달라지거나, 여러 번 고치고 시험해야 하면 이슈로 만든다. 남에게 받은 의뢰와 남에게 넘길 의뢰도 이슈다.
 - 이미 배포된 제품의 오류를 당장 고쳐야 할 때만 핫픽스로 한다.
+- 정한 시각마다, 또는 어떤 일이 끝날 때마다 되풀이할 일은 잡으로 만든다.
+
+## 끝낸 뒤
+
+티켓, 이슈, 핫픽스, 버전, 배포처럼 무언가를 끝내면 `work/jobs/triggers.md`에서 일치하는 잡을 찾아 구동한다. 방법은 [jobs.md](jobs.md)의 `트리거`에 있다.
 
 ## 제품은 티켓에서만 고친다
 

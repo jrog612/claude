@@ -62,4 +62,4 @@ ADR을 바꾸거나 폐기하면 그것에 의존하는 모든 것을 함께 해
 
 폐기하면 그대로 성립하는 곳에서도 `의존`에서 그 이름을 빼거나, 대신 맡을 ADR로 바꾼다.
 
-`closed/`, `devlog/`, `changelog/`, `references/outputs/`와 이슈의 `context/`는 고치지 않는다.
+`closed/`, `devlog/`, `changelog/`, `references/outputs/`, 이슈의 `context/`, 잡의 `contexts/`와 `runs/`는 고치지 않는다.

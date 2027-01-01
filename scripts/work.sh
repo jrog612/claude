@@ -1,5 +1,5 @@
 #!/bin/sh
-# 이슈와 티켓의 번호를 매기고 현황을 점검한다. 사용법은 아래 usage에 있다.
+# 이슈와 티켓의 번호를 매기고, 잡까지 현황을 점검한다. 사용법은 아래 usage에 있다.
 LC_ALL=C
 export LC_ALL
 
@@ -37,7 +37,7 @@ head_of() {
   ' "$1"
 }
 
-# 종류, 번호, 보관 여부, 상태, 의존, 대상, 근거, 경로. P는 문제다.
+# 종류, 번호, 보관 여부, 상태, 의존, 대상, 근거, 경로. J는 잡, P는 문제다.
 rows() {
   for kind in issue ticket; do
     for dir in work/${kind}s/*/ work/${kind}s/closed/*/; do
@@ -61,6 +61,47 @@ rows() {
       done
     done
   done | sort -t "$(printf '\t')" -k1,1 -k2,2
+  jobs
+}
+
+# 잡의 항목 하나를 읽는다.
+job_field() {
+  sed -nE -e '/^## /q' -e "s/^- $2:[[:space:]]*(.*[^[:space:]])[[:space:]]*\$/\1/p" "$1/job.md"
+}
+
+jobs() {
+  for dir in work/jobs/*/; do
+    dir=${dir%/}
+    slug=${dir##*/}
+    [ -d "$dir" ] || continue
+    if [ ! -f "$dir/job.md" ]; then
+      printf 'P\t%s: job.md가 없다\n' "$dir"
+      continue
+    fi
+    state=$(job_field "$dir" 상태)
+    type=$(job_field "$dir" 종류)
+    open=$(grep -lE '^- 상태: (대기 중|작업 중)[[:space:]]*$' "$dir"/runs/*/run.md 2>/dev/null | wc -l | tr -d ' ')
+    printf 'J\t%s\t%s\t%s\t%s\t%s\n' "$slug" "$state" "$type" "$(job_field "$dir" 언제)" "$open"
+    case $state in 정지|구동\ 중) ;; *) printf 'P\t%s: 상태가 정지, 구동 중 중 하나가 아니다\n' "$dir" ;; esac
+    case $type in
+      트리거) own=triggers.md other=scheduled.md ;;
+      스케줄) own=scheduled.md other=triggers.md ;;
+      *) printf 'P\t%s: 종류가 스케줄, 트리거 중 하나가 아니다\n' "$dir"; continue ;;
+    esac
+    listed=0
+    grep -qF "| \`$slug\` |" "work/jobs/$own" 2>/dev/null && listed=1
+    case $listed:$state in
+      0:구동\ 중) printf 'P\t%s: 구동 중인데 %s에 없다\n' "$dir" "$own" ;;
+      1:정지) printf 'P\t%s: 정지인데 %s에 있다\n' "$dir" "$own" ;;
+    esac
+    ! grep -qF "| \`$slug\` |" "work/jobs/$other" 2>/dev/null || printf 'P\t%s: %s 잡인데 %s에 있다\n' "$dir" "$type" "$other"
+  done
+  for list in triggers.md scheduled.md; do
+    [ -f "work/jobs/$list" ] || continue
+    sed -nE 's/^\| `([^`]+)` \|.*/\1/p' "work/jobs/$list" | while IFS= read -r slug; do
+      [ -d "work/jobs/$slug" ] || printf 'P\twork/jobs/%s: 없는 잡 %s이(가) 있다\n' "$list" "$slug"
+    done
+  done
 }
 
 report() {
@@ -108,6 +149,7 @@ report() {
       if (reaches(id, id)) bad(at ": 의존이 돌고 돈다")
     }
     $1 == "P" { bad($2); next }
+    $1 == "J" { jobs = jobs "- " $2 " | " $3 " | " $4 ": " $5 ($6 ? " | 끝나지 않은 런 " $6 "개" : "") "\n"; next }
     {
       if ($2 in path) bad($2 ": 번호가 겹친다"); else order[++count] = $2
       kind[$2] = $1; closed[$2] = $3; state[$2] = $4; deps[$2] = $5; target[$2] = $6; basis[$2] = $7; path[$2] = $8
@@ -137,6 +179,7 @@ report() {
       }
       print "\n# 열린 티켓"
       for (i = 1; i <= count; i++) if (kind[order[i]] == "ticket" && !closed[order[i]]) print line(order[i])
+      if (jobs != "") printf "\n# 잡\n%s", jobs
       if (problems == "") { print "\n문제 없음"; exit 0 }
       printf "\n# 문제\n%s", problems
       exit 1

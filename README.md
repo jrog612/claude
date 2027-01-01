@@ -37,7 +37,14 @@ Claude Code 안에서는 `/plugin marketplace add jrog612/claude` 후 `/plugin i
 /jrogy:hotfix <증상>                    # 배포 브랜치에서 긴급 수정
 ```
 
-`to-issue`, `to-ticket`, `to-adr`는 에이전트도 실행할 수 있고, 나머지는 사람만 실행할 수 있다. `hotfix`는 중간 승인 없이 patch 버전을 올려 배포 브랜치에 합치고 푸시한다. 번호 매기기와 점검은 POSIX 셸 스크립트로 하며, git 말고는 따로 설치할 것이 없다.
+되풀이할 일은 잡으로 자동화한다. 트리거 잡은 배포나 이슈 완료처럼 어떤 일이 끝나면 세션이 구동하고, 스케줄 잡은 Orca나 Claude Code의 스케줄러에 등록해 구동한다.
+
+```
+/jrogy:add-job <자동화할 일>            # 잡 만들기
+/jrogy:reserve-job <job-slug>           # 스케줄러에 등록
+```
+
+`to-issue`, `to-ticket`, `to-adr`, `add-job`은 에이전트도 실행할 수 있고, 나머지는 사람만 실행할 수 있다. `hotfix`는 중간 승인 없이 patch 버전을 올려 배포 브랜치에 합치고 푸시한다. 번호 매기기와 점검은 POSIX 셸 스크립트로 하며, git 말고는 따로 설치할 것이 없다.
 
 ## 갱신
 
@@ -57,7 +64,7 @@ find work/tickets work/templates/ticket -name task.md -exec sh -c 'git mv "$1" "
 mkdir -p references/outputs && touch references/outputs/.gitkeep
 ```
 
-이어서 `AGENTS.md`와 `work/`의 규칙과 양식을 새 [뼈대](skills/setup/skeleton/)에 맞추고, 다른 문서에 적힌 `works/` 경로를 고친다. `changes/`는 더 만들지 않으며, 이미 있는 것은 기록으로 둔다.
+이어서 `/jrogy:setup`을 다시 실행하면 `work/jobs/`처럼 새로 생긴 파일만 더해진다. `AGENTS.md`와 이미 있던 `work/`의 규칙과 양식은 새 [뼈대](skills/setup/skeleton/)에 맞추어 고치고, 다른 문서에 적힌 `works/` 경로를 고친다. `changes/`는 더 만들지 않으며, 이미 있는 것은 기록으로 둔다.
 
 새 버전을 배포할 때는 `.claude-plugin/plugin.json`의 `version`을 올린다.
 
@@ -70,7 +77,7 @@ mkdir -p references/outputs && touch references/outputs/.gitkeep
 scripts/
 ├── adrs.sh              # ADR의 의존성 추적과 점검
 ├── setup.sh             # 뼈대 복사
-└── work.sh              # 이슈·티켓의 현황과 점검
+└── work.sh              # 이슈·티켓·잡의 현황과 점검
 skills/
 ├── setup/               # 프로젝트 뼈대 세팅
 │   ├── SKILL.md
@@ -83,5 +90,7 @@ skills/
 ├── implement/           # 티켓 구현
 │   ├── SKILL.md         # 지휘
 │   └── worker.md        # 하위 에이전트가 따르는 지침
-└── hotfix/              # 배포된 제품의 긴급 수정
+├── hotfix/              # 배포된 제품의 긴급 수정
+├── add-job/             # 잡 만들기
+└── reserve-job/         # 잡을 스케줄러에 등록
 ```
